@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b2d">
+  <meta name="description" content="A personal ocean-blue birthday surprise for Haruu, with SZA-inspired artwork and an interactive birthday letter.">
+  <title>Happy Birthday, Haruu! · SOS Edition</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #061827;
+      --deep: #09243a;
+      --blue: #0c3552;
+      --blue-2: #174c70;
+      --ice: #e7f5fa;
+      --mist: #b9d8e5;
+      --aqua: #78c7d5;
+      --periwinkle: #9baed1;
+      --silver: #dbe8ed;
+      --muted: #94b0c1;
+      --line: rgba(191, 226, 239, .2);
+      --paper: #e9f2f2;
+      --paper-ink: #15364b;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow: 0 24px 70px rgba(0, 8, 18, .38);
+      --ease: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--night); }
+    body {
+      margin: 0; min-width: 320px; overflow-x: clip; color: var(--ice); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(30, 98, 137, .34), transparent 34rem),
+        radial-gradient(ellipse at 91% 42%, rgba(61, 113, 145, .18), transparent 35rem),
+        linear-gradient(155deg, #061827 0%, #09243a 48%, #071a2c 100%);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(1160px, calc(100% - 56px)); margin-inline: auto; }
+    .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--mist); font-size: .67rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(195, 230, 240, .4); border-radius: 50%; color: var(--aqua); font-family: var(--serif); font-size: 1.05rem; }
+    .top-note { display: inline-flex; align-items: center; gap: 9px; color: #9ebaca; font-size: .63rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    .top-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 13px var(--aqua); }
+
+    .hero { position: relative; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(28px, 5vw, 72px); min-height: 690px; padding: 58px 0 86px; isolation: isolate; }
+    .hero::before { content: "SZA"; position: absolute; z-index: -1; left: -5.5vw; top: 4%; color: rgba(186, 222, 235, .035); font-size: clamp(9rem, 26vw, 23rem); font-weight: 950; line-height: .8; letter-spacing: -.1em; pointer-events: none; }
+    .hero-copy { position: relative; z-index: 2; animation: rise-in .9s var(--ease) both; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: rgba(10, 45, 68, .66); color: var(--mist); font-size: .63rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; backdrop-filter: blur(10px); }
+    .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 12px var(--aqua); }
+    h1 { margin: 28px 0 18px; max-width: 680px; font-family: var(--serif); font-size: clamp(4.2rem, 8.8vw, 8.4rem); font-weight: 400; line-height: .82; letter-spacing: -.085em; text-wrap: balance; }
+    h1 span { display: block; margin-top: .17em; color: var(--aqua); font-style: italic; padding-left: .24em; }
+    .hero-copy > p { max-width: 430px; margin: 26px 0 0; color: #b0c9d5; font-size: clamp(.94rem, 1.35vw, 1.08rem); line-height: 1.85; }
+    .hero-copy > p strong { color: var(--ice); font-weight: 750; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 32px; }
+    .cta { min-height: 49px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 0 20px; border: 1px solid rgba(197, 235, 245, .5); border-radius: 99px; background: linear-gradient(135deg, #c4e7ec, #8fc7d7); color: #0a2b40; text-decoration: none; font-size: .75rem; font-weight: 850; letter-spacing: .035em; box-shadow: 0 12px 32px rgba(72, 164, 190, .18); transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+    .cta:hover { transform: translateY(-3px); filter: brightness(1.06); box-shadow: 0 18px 38px rgba(72, 164, 190, .26); }
+    .cta svg { width: 16px; height: 16px; }
+    .micro { color: #8caabe; font-family: var(--serif); font-size: .98rem; font-style: italic; }
+    .hero-visual { position: relative; min-width: 0; padding: 17px 18px 25px 8px; animation: fade-in 1.2s .15s both; }
+    .poster-card { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 1.73; border: 1px solid rgba(222, 246, 250, .6); outline: 1px solid rgba(143, 201, 218, .18); outline-offset: 7px; background: #0a3554; box-shadow: var(--shadow); transform: rotate(1.2deg); transition: transform .45s var(--ease), box-shadow .45s ease; will-change: transform; }
+    .poster-card img { width: 100%; height: 100%; object-fit: cover; }
+    .poster-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4, 21, 36, .02), transparent 53%, rgba(4, 20, 34, .35)); }
+    .poster-caption { position: absolute; right: 0; bottom: -3px; z-index: 2; padding: 10px 14px; background: rgba(6, 24, 39, .82); color: #e0eef3; font-size: .56rem; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; backdrop-filter: blur(12px); }
+    .sticker { position: absolute; z-index: 3; display: grid; place-items: center; width: 106px; aspect-ratio: 1; border: 1px solid rgba(229, 248, 251, .5); border-radius: 50%; background: rgba(9, 41, 63, .8); color: var(--ice); text-align: center; font-family: var(--serif); font-size: .85rem; font-style: italic; line-height: 1.15; box-shadow: 0 12px 25px rgba(0,0,0,.25); backdrop-filter: blur(8px); animation: bob 5s ease-in-out infinite; }
+    .sticker.one { top: -23px; right: -16px; transform: rotate(9deg); }
+    .sticker.two { bottom: -23px; left: -22px; width: 84px; border-radius: 0; transform: rotate(-8deg); animation-delay: -2s; }
+    .star { position: absolute; z-index: 2; color: #d5eefa; text-shadow: 0 0 15px rgba(173, 229, 244, .7); animation: twinkle 3.4s ease-in-out infinite; }
+    .star.s1 { top: -15px; left: 14%; font-size: 1.25rem; }
+    .star.s2 { bottom: 0; right: 5%; font-size: .95rem; animation-delay: 1.4s; }
+    .scroll-note { position: absolute; left: 0; bottom: 24px; display: flex; align-items: center; gap: 12px; color: #7899ae; font-size: .59rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-note::before { content: ""; width: 38px; height: 1px; background: #527b95; }
+
+    .tape-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(141, 193, 211, .35), transparent); }
+    .collage-section { padding: 100px 0 106px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .kicker { color: var(--aqua); font-size: .62rem; font-weight: 850; letter-spacing: .22em; text-transform: uppercase; }
+    .section-head h2, .letter-section h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(2.8rem, 5.8vw, 5.3rem); font-weight: 400; line-height: .95; letter-spacing: -.07em; }
+    .section-head h2 em { color: var(--periwinkle); font-weight: 400; }
+    .section-head p { max-width: 330px; margin: 0 0 5px; color: #91afc1; font-size: .87rem; line-height: 1.75; }
+    .scrapbook { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(260px, .96fr); gap: clamp(26px, 4vw, 58px); align-items: center; }
+    .collage-frame { position: relative; max-width: 520px; margin: 0 auto; padding: 12px; border: 1px solid rgba(198, 230, 239, .35); background: linear-gradient(145deg, rgba(34, 81, 111, .75), rgba(8, 34, 54, .95)); box-shadow: var(--shadow); transform: rotate(-1.2deg); transition: transform .45s var(--ease); will-change: transform; }
+    .collage-frame img { width: 100%; height: auto; max-height: 720px; object-fit: cover; object-position: top center; }
+    .collage-frame::before { content: ""; position: absolute; inset: -8px 17px auto auto; width: 84px; height: 20px; background: rgba(166, 210, 225, .28); border: 1px solid rgba(210, 239, 245, .28); transform: rotate(4deg); z-index: 2; backdrop-filter: blur(5px); }
+    .scrapbook-copy { position: relative; padding: 12px 0; }
+    .scrapbook-copy::before { content: "✳"; position: absolute; top: -62px; right: 4px; color: rgba(132, 184, 208, .15); font-size: 8rem; line-height: 1; pointer-events: none; }
+    .scrapbook-copy blockquote { position: relative; margin: 0; color: #e4f1f5; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -.05em; }
+    .scrapbook-copy blockquote span { color: var(--aqua); font-style: italic; }
+    .scrapbook-copy p { position: relative; max-width: 390px; margin: 23px 0 0; color: #91afc1; font-size: .9rem; line-height: 1.85; }
+    .scribble { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; color: #b9d4df; font-family: var(--serif); font-size: .92rem; font-style: italic; transform: rotate(-3deg); }
+    .scribble::before { content: ""; width: 38px; height: 1px; background: var(--aqua); }
+
+    .letter-section { padding: 95px 0 100px; text-align: center; position: relative; }
+    .letter-section .section-intro { max-width: 460px; margin: 16px auto 0; color: #96b3c4; font-size: .9rem; line-height: 1.8; }
+    .mail-stage { width: min(690px, 100%); min-height: 480px; margin: 38px auto 0; position: relative; display: grid; place-items: center; perspective: 1100px; }
+    .mail-glow { position: absolute; width: 78%; height: 55%; border-radius: 50%; background: rgba(68, 151, 183, .22); filter: blur(55px); }
+    .letter-card { width: min(450px, 82%); min-height: 300px; position: absolute; z-index: 1; top: 8px; padding: 35px 38px 30px; text-align: left; border: 1px solid rgba(15, 62, 86, .12); border-radius: 4px; background: linear-gradient(145deg, #f4f7f3, #dce9ea); color: var(--paper-ink); box-shadow: 0 15px 42px rgba(0, 9, 18, .28); transform: translateY(120px) scale(.88); opacity: 0; visibility: hidden; transition: transform .78s var(--ease), opacity .42s ease, visibility .42s; }
+    .letter-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(55, 120, 148, .2); pointer-events: none; }
+    .letter-topline { position: relative; display: flex; justify-content: space-between; align-items: center; color: #527c91; font-size: .57rem; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    .letter-stamp { width: 34px; height: 39px; display: grid; place-items: center; background: #c1d9e3; color: #225472; transform: rotate(5deg); }
+    .letter-stamp svg { width: 18px; height: 18px; }
+    .letter-card h3 { position: relative; margin: 18px 0 12px; color: #153e58; font-family: var(--serif); font-size: 1.85rem; font-weight: 400; font-style: italic; }
+    .letter-card p { position: relative; margin: 0 0 12px; color: #44677a; font-family: var(--serif); font-size: .94rem; line-height: 1.75; }
+    .letter-card .signoff { margin-top: 15px; color: #397e98; font-size: 1.08rem; font-style: italic; }
+    .envelope { width: min(550px, 100%); height: 305px; position: absolute; z-index: 3; top: 135px; filter: drop-shadow(0 25px 25px rgba(0, 7, 16, .35)); transform-style: preserve-3d; transition: transform .75s ease; }
+    .envelope-back { position: absolute; inset: 0; overflow: hidden; border-radius: 5px; background: linear-gradient(145deg, #7bb4ca, #477f9e); }
+    .envelope-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(239, 251, 255, .25), transparent 55%); }
+    .envelope-front { position: absolute; inset: 0; z-index: 5; overflow: hidden; border-radius: 0 0 5px 5px; background: linear-gradient(145deg, #9bcbd8, #669eb4); clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%); }
+    .envelope-front::before { content: ""; position: absolute; inset: 0; opacity: .27; background: linear-gradient(25deg, transparent 49.7%, #3d7896 50%, transparent 50.4%), linear-gradient(-25deg, transparent 49.7%, #3d7896 50%, transparent 50.4%); }
+    .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 64%; z-index: 6; background: linear-gradient(160deg, #b8dce4, #7db4c6); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .7s var(--ease); backface-visibility: hidden; filter: drop-shadow(0 3px 2px rgba(18, 54, 75, .14)); }
+    .envelope-seal { position: absolute; left: 50%; top: 48%; width: 58px; height: 58px; z-index: 7; display: grid; place-items: center; border: 1px solid rgba(235, 249, 250, .3); border-radius: 50%; background: radial-gradient(circle at 33% 25%, #235f7c, #0a2c45 78%); color: #e0f4f8; box-shadow: 0 4px 12px rgba(0, 18, 32, .28), inset 0 0 0 3px rgba(255,255,255,.1); transform: translate(-50%, -50%); transition: opacity .25s ease, transform .4s ease; }
+    .envelope-seal svg { width: 22px; height: 22px; }
+    .envelope-label { position: absolute; bottom: 27px; left: 0; z-index: 8; width: 100%; color: #234e67; font-family: var(--serif); font-size: .86rem; font-style: italic; text-align: center; letter-spacing: .04em; pointer-events: none; }
+    .open-mail-button { position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 5px; background: transparent; color: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .open-mail-button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 8px; }
+    .mail-stage.is-open .envelope-flap { z-index: 2; transform: rotateX(180deg); }
+    .mail-stage.is-open .envelope-seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    .mail-stage.is-open .letter-card { opacity: 1; visibility: visible; transform: translateY(-4px) scale(1); transition-delay: .18s; }
+    .mail-stage.is-open .envelope { transform: translateY(145px); }
+    .mail-stage.is-open .envelope-label { opacity: 0; }
+    .letter-card { pointer-events: none; }
+    .mail-stage.is-open .letter-card { pointer-events: auto; }
+    .mail-stage.is-open .open-mail-button { z-index: 0; }
+    .mail-hint { position: absolute; bottom: 54px; left: 0; width: 100%; color: #8eafc0; font-size: .65rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .mail-controls { position: absolute; bottom: 0; left: 0; z-index: 12; display: none; justify-content: center; flex-wrap: wrap; gap: 11px; width: 100%; }
+    .mail-controls[hidden] { display: none !important; }
+    .mail-stage.is-open .mail-controls { display: flex; }
+    .mail-button { min-height: 43px; padding: 10px 18px; border: 1px solid rgba(172, 216, 230, .28); border-radius: 99px; background: rgba(13, 48, 72, .88); color: var(--ice); cursor: pointer; font-size: .72rem; font-weight: 800; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .mail-button:hover { transform: translateY(-2px); background: #174564; border-color: rgba(172, 216, 230, .6); }
+    .mail-button.primary { background: #b5dce5; border-color: #b5dce5; color: #123b53; }
+    .mail-button.primary:hover { background: #d4edf0; }
+
+    footer { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 0 0 32px; color: #7697aa; text-align: center; }
+    .footer-heart { color: var(--aqua); font-size: 1.2rem; }
+    footer p { margin: 0; font-family: var(--serif); font-size: 1rem; font-style: italic; }
+    footer small { font-size: .57rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .bubble { position: fixed; z-index: -1; bottom: -40px; width: 8px; height: 8px; border: 1px solid rgba(155, 211, 228, .25); border-radius: 50%; pointer-events: none; animation: bubble-up 16s linear infinite; }
+    .bubble.b1 { left: 8%; animation-delay: -4s; }
+    .bubble.b2 { left: 28%; width: 5px; height: 5px; animation-delay: -11s; animation-duration: 19s; }
+    .bubble.b3 { right: 13%; width: 12px; height: 12px; animation-delay: -8s; animation-duration: 22s; }
+    .bubble.b4 { right: 35%; width: 6px; height: 6px; animation-delay: -15s; animation-duration: 18s; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    @keyframes twinkle { 0%,100% { opacity: .45; scale: .85; rotate: 0deg; } 50% { opacity: 1; scale: 1.18; rotate: 16deg; } }
+    @keyframes bubble-up { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: .65; } 85% { opacity: .35; } 100% { transform: translate3d(28px, -110vh, 0); opacity: 0; } }
+
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 42px, 680px); }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 34px; padding: 58px 0 86px; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { width: min(620px, 100%); margin: 0 auto; padding-inline: 12px; }
+      .poster-card { transform: rotate(.5deg); }
+      .scroll-note { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      .scrapbook { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .section-head p { max-width: 500px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { min-height: 64px; }
+      .brand { font-size: .55rem; letter-spacing: .14em; gap: 8px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .top-note { font-size: .52rem; letter-spacing: .11em; }
+      .hero { gap: 30px; padding: 48px 0 76px; }
+      .eyebrow { font-size: .54rem; letter-spacing: .15em; padding: 8px 11px; }
+      h1 { margin: 24px 0 14px; font-size: clamp(4rem, 17.5vw, 6.4rem); }
+      .hero-copy > p { max-width: 380px; margin-top: 21px; font-size: .9rem; line-height: 1.75; }
+      .hero-actions { gap: 14px; margin-top: 25px; }
+      .cta { min-height: 46px; padding-inline: 16px; font-size: .7rem; }
+      .micro { font-size: .9rem; }
+      .hero-visual { padding: 12px 10px 22px; }
+      .poster-card { aspect-ratio: 1.36; }
+      .poster-card img { object-position: 48% center; }
+      .sticker { width: 78px; font-size: .7rem; }
+      .sticker.one { top: -20px; right: -6px; }
+      .sticker.two { width: 64px; bottom: -19px; left: -7px; font-size: .65rem; }
+      .star.s1 { top: -10px; left: 8%; }
+      .scroll-note { bottom: 22px; font-size: .52rem; }
+      .collage-section { padding: 70px 0 72px; }
+      .section-head { gap: 14px; margin-bottom: 24px; }
+      .section-head h2, .letter-section h2 { font-size: clamp(2.7rem, 12vw, 4rem); }
+      .section-head p { font-size: .82rem; }
+      .scrapbook { grid-template-columns: 1fr; gap: 34px; }
+      .collage-frame { width: min(430px, 90%); padding: 8px; }
+      .collage-frame img { max-height: 580px; }
+      .scrapbook-copy { padding: 0 5px; }
+      .scrapbook-copy blockquote { font-size: clamp(2rem, 9vw, 3rem); }
+      .scrapbook-copy p { margin-top: 16px; font-size: .85rem; }
+      .letter-section { padding: 68px 0 74px; }
+      .letter-section .section-intro { max-width: 355px; font-size: .84rem; }
+      .mail-stage { min-height: 445px; margin-top: 26px; }
+      .envelope { top: 132px; height: clamp(205px, 59vw, 255px); }
+      .letter-card { top: 8px; width: 91%; min-height: 284px; padding: 26px 25px 24px; }
+      .letter-card h3 { margin-top: 14px; font-size: 1.58rem; }
+      .letter-card p { font-size: .83rem; line-height: 1.65; }
+      .letter-card .signoff { font-size: 1rem; }
+      .mail-stage.is-open .envelope { transform: translateY(150px) scale(.92); }
+      .mail-hint { bottom: 54px; font-size: .56rem; }
+      .mail-controls { gap: 8px; }
+      .mail-button { min-height: 42px; padding: 9px 14px; font-size: .67rem; }
+      footer { padding-bottom: 26px; }
+    }
+    @media (max-width: 370px) {
+      .shell { width: calc(100% - 26px); }
+      .top-note { font-size: .47rem; }
+      .brand { font-size: .5rem; }
+      h1 { font-size: 3.85rem; }
+      .hero-copy > p { font-size: .85rem; }
+      .hero-actions { flex-direction: column; }
+      .mail-stage { min-height: 430px; }
+      .letter-card { width: 94%; padding-inline: 21px; }
+      .letter-card p { font-size: .79rem; }
+      .envelope { height: 200px; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .poster-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 32px 85px rgba(0, 8, 18, .48); }
+      .collage-frame:hover { transform: rotate(0deg) translateY(-4px); }
+    }
+    /* When opened, the letter becomes a full-length page section instead of an overlapping card. */
+    .mail-stage.is-open {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      min-height: 0;
+      perspective: none;
+    }
+    .mail-stage.is-open .letter-card {
+      position: relative;
+      top: auto;
+      z-index: 4;
+      width: min(680px, 100%);
+      min-height: 0;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      padding: clamp(25px, 4.2vw, 42px);
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      transition-delay: .12s;
+    }
+    .mail-stage.is-open .letter-card p {
+      font-size: clamp(.91rem, 1.5vw, 1rem);
+      line-height: 1.82;
+      margin-bottom: 17px;
+    }
+    .mail-stage.is-open .letter-card .signoff {
+      margin-top: 22px;
+      margin-bottom: 0;
+      font-size: 1.12rem;
+    }
+    .mail-stage.is-open .envelope {
+      position: relative;
+      top: auto;
+      width: min(430px, 82%);
+      height: 205px;
+      margin-top: 2px;
+      transform: none;
+      flex: 0 0 auto;
+    }
+    .mail-stage.is-open .mail-hint {
+      position: static;
+      width: 100%;
+      margin-top: -4px;
+      order: 3;
+    }
+    .mail-stage.is-open .mail-controls {
+      position: static;
+      margin-top: 0;
+      order: 4;
+    }
+    .mail-stage.is-open .open-mail-button { display: none; }
+    .mail-stage.is-open .mail-glow { top: 12%; height: 45%; }
+
+    @media (max-width: 600px) {
+      .mail-stage.is-open { gap: 15px; }
+      .mail-stage.is-open .letter-card {
+        width: 100%;
+        padding: 25px 22px 26px;
+      }
+      .mail-stage.is-open .letter-card h3 { font-size: 1.65rem; }
+      .mail-stage.is-open .letter-card p { font-size: .88rem; line-height: 1.78; }
+      .mail-stage.is-open .envelope { width: 88%; height: 175px; }
+    }
+    @media (max-width: 370px) {
+      .mail-stage.is-open .letter-card { padding-inline: 18px; }
+      .mail-stage.is-open .letter-card p { font-size: .84rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+
+    /* Tiny scrapbook marginalia: quiet visual nods to a few things she loves. */
+    .scrapbook-marginalia {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(330px, 100%);
+      height: 54px;
+      margin-top: 27px;
+      padding: 0 3px;
+      isolation: isolate;
+    }
+    .scrapbook-marginalia::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 13px;
+      right: 13px;
+      border-top: 1px dashed rgba(159, 202, 218, .27);
+    }
+    .scrapbook-marginalia span {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border: 1px solid rgba(172, 214, 228, .27);
+      border-radius: 50%;
+      background: rgba(7, 29, 47, .92);
+      color: #a9c9d6;
+      box-shadow: 0 5px 14px rgba(0, 8, 18, .18);
+      animation: marginalia-drift 6s ease-in-out infinite;
+    }
+    .scrapbook-marginalia span svg { width: 17px; height: 17px; }
+    .scrapbook-marginalia .doodle-coffee { color: #d5c0a3; transform: translateY(5px) rotate(-7deg); }
+    .scrapbook-marginalia .doodle-record { color: #9bd7df; transform: translateY(-4px); animation-delay: -.8s; }
+    .scrapbook-marginalia .doodle-field { color: #d9c879; border-radius: 2px; transform: translateY(4px) rotate(4deg); animation-delay: -1.6s; }
+    .scrapbook-marginalia .doodle-orbit { color: #bdc9e8; transform: translateY(-5px); animation-delay: -2.4s; }
+    .scrapbook-marginalia .doodle-theory { color: #b8c4d3; transform: translateY(4px); animation-delay: -3.2s; }
+    .scrapbook-marginalia .doodle-food { color: #d6b397; transform: translateY(-3px) rotate(5deg); animation-delay: -4s; }
+    @keyframes marginalia-drift { 0%, 100% { margin-top: 0; } 50% { margin-top: -5px; } }
+    @media (max-width: 850px) {
+      .scrapbook-marginalia { margin-top: 24px; }
+    }
+    @media (max-width: 600px) {
+      .scrapbook-marginalia { width: min(310px, 100%); margin: 24px auto 0; }
+      .scrapbook-marginalia span { width: 28px; height: 28px; flex-basis: 28px; }
+      .scrapbook-marginalia span svg { width: 16px; height: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scrapbook-marginalia span { animation: none !important; }
+    }
+
+
+    /* SZA-inspired birthday vinyl player — the song is synthesized locally with Web Audio. */
+    .turntable-section {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: center;
+      gap: clamp(30px, 5vw, 72px);
+      padding: 66px 0 90px;
+    }
+    .turntable-copy .kicker { display: inline-block; }
+    .turntable-copy h2 {
+      margin: 13px 0 16px;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 5.1vw, 4.8rem);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: -.07em;
+    }
+    .turntable-copy h2 em { color: var(--aqua); font-weight: 400; }
+    .turntable-copy p {
+      max-width: 390px;
+      margin: 0;
+      color: #9bb8c8;
+      font-size: .9rem;
+      line-height: 1.85;
+    }
+    .turntable-aside {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      color: #adcbd7;
+      font-family: var(--serif);
+      font-size: .97rem;
+      font-style: italic;
+    }
+    .turntable-aside::before { content: "✧"; color: var(--aqua); font-style: normal; }
+    .record-player {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 22px 14px;
+      border: 1px solid rgba(191, 226, 239, .3);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 28% 32%, rgba(67, 132, 162, .2), transparent 42%),
+        linear-gradient(145deg, rgba(21, 62, 87, .98), rgba(5, 25, 42, .98));
+      box-shadow: 0 24px 65px rgba(0, 7, 17, .38), inset 0 1px rgba(232, 249, 252, .08);
+    }
+    .record-player::before {
+      content: "SOS";
+      position: absolute;
+      top: 34px;
+      right: -6px;
+      color: rgba(200, 233, 240, .035);
+      font-size: clamp(5rem, 11vw, 9rem);
+      font-weight: 950;
+      letter-spacing: -.1em;
+      line-height: .8;
+      pointer-events: none;
+    }
+    .deck-topline, .deck-bottomline {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #9dbdcb;
+      font-size: .55rem;
+      font-weight: 850;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .deck-topline { padding-bottom: 10px; border-bottom: 1px solid rgba(194, 228, 237, .14); }
+    .deck-bottomline { padding-top: 10px; border-top: 1px solid rgba(194, 228, 237, .14); color: #789eB2; }
+    .deck-bottomline span:last-child { color: #b6d7df; }
+    .turntable-stage {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: min(100%, 370px);
+      height: 286px;
+      margin: 4px auto 2px;
+      isolation: isolate;
+    }
+    .vinyl-button {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: clamp(190px, 25vw, 248px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .vinyl-button:focus-visible, .record-play-button:focus-visible {
+      outline: 3px solid #b8e8ef;
+      outline-offset: 5px;
+    }
+    .vinyl-disc {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(210, 241, 246, .22);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0 10.2%, rgba(0, 0, 0, .32) 10.5% 11%, transparent 11.3%),
+        repeating-radial-gradient(circle at 50% 50%, #0a1725 0 1.4px, #182f41 1.8px 2.5px, #0b1a29 2.9px 4px),
+        conic-gradient(from 35deg, #1c435a, #091725, #18384e, #081522, #1a3a50);
+      box-shadow: 0 15px 30px rgba(0, 5, 13, .42), inset 0 0 0 7px rgba(3, 13, 23, .34), inset 0 0 30px rgba(0,0,0,.55);
+      transition: filter .25s ease, transform .25s ease;
+    }
+    .vinyl-disc::before {
+      content: "";
+      position: absolute;
+      inset: 5%;
+      border: 1px solid rgba(194, 227, 237, .11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(214, 240, 245, .025), 0 0 0 11px rgba(214, 240, 245, .025), 0 0 0 18px rgba(214, 240, 245, .02);
+      pointer-events: none;
+    }
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(125deg, rgba(234, 249, 251, .13), transparent 24% 67%, rgba(123, 197, 213, .08));
+      pointer-events: none;
+    }
+    .vinyl-label {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 32%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(231, 248, 250, .72);
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 28%, #d9edf0, #80b7c6 72%, #4b849e);
+      color: #0b2b42;
+      text-align: center;
+      box-shadow: 0 3px 14px rgba(0,0,0,.38), inset 0 0 0 4px rgba(9, 49, 69, .12);
+    }
+    .vinyl-label strong { font-family: var(--serif); font-size: clamp(1.05rem, 2.2vw, 1.45rem); line-height: 1; letter-spacing: -.06em; }
+    .vinyl-label small { margin-top: 5px; font-size: .42rem; font-weight: 950; letter-spacing: .13em; }
+    .vinyl-label b { margin-top: 4px; font-size: .74rem; font-weight: 500; }
+    .vinyl-hole {
+      position: absolute;
+      z-index: 3;
+      width: 7px;
+      height: 7px;
+      border: 1px solid rgba(3, 22, 35, .8);
+      border-radius: 50%;
+      background: #071827;
+      box-shadow: 0 0 0 2px rgba(206, 235, 241, .16);
+    }
+    .tonearm {
+      position: absolute;
+      z-index: 4;
+      top: 35px;
+      right: 44px;
+      width: 5px;
+      height: 119px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #567c90, #d5e9ec 48%, #7394a7);
+      box-shadow: 2px 3px 7px rgba(0,0,0,.35);
+      transform: rotate(25deg);
+      transform-origin: top center;
+      transition: transform .65s cubic-bezier(.2,.75,.25,1);
+    }
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -3px;
+      width: 18px;
+      height: 25px;
+      border: 1px solid #8caebe;
+      border-radius: 4px 4px 7px 7px;
+      background: linear-gradient(135deg, #c4dce2, #567c91);
+      transform: translateX(-50%) rotate(-12deg);
+    }
+    .tonearm-pivot {
+      position: absolute;
+      z-index: 5;
+      top: 22px;
+      right: 34px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(204, 233, 240, .8);
+      border-radius: 50%;
+      background: radial-gradient(circle, #b9d9e1 0 18%, #315b72 22% 64%, #0a263b 68%);
+      box-shadow: 0 4px 10px rgba(0,0,0,.35);
+    }
+    .record-player.is-playing .vinyl-disc { animation: vinyl-spin 2.6s linear infinite; }
+    .record-player.is-playing .tonearm { transform: rotate(42deg); }
+    @keyframes vinyl-spin { to { transform: rotate(360deg); } }
+    .deck-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 7px 0 14px;
+    }
+    .record-play-button {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid rgba(212, 240, 245, .55);
+      border-radius: 99px;
+      background: linear-gradient(135deg, #c6e8eb, #8dc5d4);
+      color: #0a2a40;
+      cursor: pointer;
+      font-size: .64rem;
+      font-weight: 950;
+      letter-spacing: .1em;
+      box-shadow: 0 8px 22px rgba(0, 7, 16, .25);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .record-play-button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .record-play-button svg { width: 14px; height: 14px; }
+    .record-player.is-playing .record-play-button { background: linear-gradient(135deg, #e0eff1, #a7cbd5); }
+    .deck-status {
+      min-height: 18px;
+      margin: 0 0 12px;
+      color: #9ebdca;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: .84rem;
+      font-style: italic;
+    }
+    .deck-status::before { content: "♪"; margin-right: 7px; color: var(--aqua); }
+    .record-player.is-playing .deck-status { color: #d5eef1; }
+    @media (max-width: 850px) {
+      .turntable-section { grid-template-columns: 1fr; gap: 26px; padding: 54px 0 75px; }
+      .turntable-copy { text-align: center; }
+      .turntable-copy p { margin-inline: auto; }
+      .turntable-aside { margin-top: 14px; }
+      .record-player { width: min(590px, 100%); margin-inline: auto; }
+    }
+    @media (max-width: 600px) {
+      .turntable-section { gap: 22px; padding: 46px 0 65px; }
+      .turntable-copy h2 { font-size: clamp(2.65rem, 11.5vw, 3.8rem); }
+      .turntable-copy p { font-size: .84rem; }
+      .record-player { padding: 14px 13px 12px; border-radius: 16px; }
+      .deck-topline, .deck-bottomline { font-size: .48rem; letter-spacing: .13em; }
+      .turntable-stage { width: min(100%, 330px); height: 255px; }
+      .vinyl-button { width: clamp(185px, 62vw, 226px); }
+      .tonearm { top: 32px; right: 29px; height: 104px; }
+      .tonearm-pivot { top: 18px; right: 19px; width: 21px; height: 21px; }
+      .deck-controls { padding-bottom: 11px; }
+      .record-play-button { min-height: 42px; padding-inline: 16px; font-size: .59rem; }
+    }
+    @media (max-width: 370px) {
+      .turntable-stage { height: 230px; }
+      .vinyl-button { width: 180px; }
+      .tonearm { right: 23px; height: 94px; }
+      .tonearm-pivot { right: 13px; }
+      .record-play-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .record-player.is-playing .vinyl-disc { animation: none !important; }
+      .tonearm { transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <span class="bubble b1" aria-hidden="true"></span><span class="bubble b2" aria-hidden="true"></span><span class="bubble b3" aria-hidden="true"></span><span class="bubble b4" aria-hidden="true"></span>
+  <header class="shell topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Happy Birthday Haru</span></div>
+    <div class="top-note">made just for you</div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> a little birthday page for haruu</div>
+        <h1 id="hero-title">HAPPY BIRTHDAY	<span>HARUU.</span></h1>
+        <p>A little birthday surprise for Haruu, a few things to make you smile, and a note I wanted you to have. <strong>Today is all yours.</strong></p>
+        <div class="hero-actions">
+          <a class="cta" href="#birthday-mail">Open your surprise <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="micro">for you, with appreciation ✧</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="SZA ocean-blue poster artwork">
+        <span class="star s1" aria-hidden="true">✧</span><span class="star s2" aria-hidden="true">✳</span>
+        <div class="poster-card tilt-card">
+          <img src="assets/sza-ocean.webp" alt="SZA ocean-blue tour artwork, with lettering across a deep blue sea" fetchpriority="high" decoding="async">
+          <span class="poster-caption">S.O.S. · main character energy</span>
+        </div>
+        <div class="sticker one" aria-hidden="true">one of<br>a kind ♡</div>
+        <div class="sticker two" aria-hidden="true">all love<br>for you</div>
+      </div>
+      <div class="scroll-note">scroll for the love note</div>
+    </section>
+
+    <div class="tape-divider" aria-hidden="true"></div>
+
+    <section class="shell collage-section" aria-labelledby="collage-title">
+      <div class="section-head reveal">
+        <div><div class="kicker">a little moodboard for you</div><h2 id="collage-title">The <em>good</em> stuff.</h2></div>
+        <p>A little ocean, a little nostalgia. This day deserves its own soundtrack.</p>
+      </div>
+      <div class="scrapbook">
+        <figure class="collage-frame tilt-card reveal">
+          <img src="assets/sza-collage.webp" alt="Layered SZA fan collage in deep blue tones, with photos, textures, and scrapbook-style lettering" loading="lazy" decoding="async">
+        </figure>
+        <div class="scrapbook-copy reveal">
+          <blockquote>May this year bring you the kind of joy that feels like <span>floating.</span></blockquote>
+          <p>Keep growing into every version of yourself. Take up space, make a little noise, rest when you need to, and never forget how special you are.</p>
+          <div class="scribble">this chapter looks good on you ♡</div>
+          <div class="scrapbook-marginalia" aria-hidden="true">
+            <span class="doodle-coffee">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 9h11v6.5A3.5 3.5 0 0 1 12.5 19h-4A3.5 3.5 0 0 1 5 15.5V9Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 6.5c-1-1.1.8-1.6 0-2.7m4 2.7c-1-1.1.8-1.6 0-2.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8 12c1.3-1.5 3.4-1.5 4.7 0-1.3 1.5-3.4 1.5-4.7 0Z" stroke="currentColor" stroke-width="1.1"/></svg>
+            </span>
+            <span class="doodle-record">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="5.8" stroke="currentColor" stroke-width=".9" opacity=".75"/><circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.2"/><path d="M8 10.5c2-1.4 5.5-1.4 8 0M8.5 14c2-1.1 5-1.1 7 0" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            </span>
+            <span class="doodle-field">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx=".5" stroke="currentColor" stroke-width="1.4"/><circle cx="15.5" cy="8" r="1.6" fill="currentColor"/><path d="m6.5 17 4.2-5 2.3 2.5 1.7-1.8 3.1 4.3H6.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="doodle-orbit">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.2"/><path d="m18.5 4 .5 1.6 1.6.5-1.6.5-.5 1.6-.5-1.6-1.6-.5 1.6-.5.5-1.6Z" fill="currentColor"/></svg>
+            </span>
+            <span class="doodle-theory">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m5 6 6.5 5.5 7-5M11.5 11.5 7 19m4.5-7.5 7 7" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2"/><circle cx="5" cy="6" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="18.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="19" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="18.5" cy="19" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="11.5" r="2" fill="currentColor"/></svg>
+            </span>
+            <span class="doodle-food">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 15.5c1.3-5.3 4.3-8.2 9-9 3.8-.7 7.2 1.2 8 4.5.7 3.2-1.8 6-5.4 6H7.2c-2 0-3.5-.5-3.7-1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m7 17 2-5m2.8 5 2-8m1.9 8 1.5-6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="tape-divider" aria-hidden="true"></div>
+
+    <section class="shell turntable-section reveal" aria-labelledby="turntable-title">
+      <div class="turntable-copy">
+        <div class="kicker">side A · a birthday special</div>
+        <h2 id="turntable-title">A song just <em>for you.</em></h2>
+        <p>A little birthday surprise, picked especially for you. Put the needle down and let Carlos Agassi sing you a birthday greeting. ♡</p>
+        <div class="turntable-aside">picked especially for Haruu</div>
+      </div>
+
+      <div class="record-player" id="recordPlayer">
+        <div class="deck-topline"><span>ocean blue record club</span><span>01 · haruu</span></div>
+        <div class="turntable-stage">
+          <button class="vinyl-button" id="vinylButton" type="button" aria-label="Play Happy Birthday to You" aria-pressed="false">
+            <span class="vinyl-disc" aria-hidden="true">
+              <span class="vinyl-label"><strong>SOS</strong><small></small><b>Happy Birthday</b></span>
+            </span>
+            <span class="vinyl-hole" aria-hidden="true"></span>
+          </button>
+          <div class="tonearm" aria-hidden="true"></div>
+          <div class="tonearm-pivot" aria-hidden="true"></div>
+        </div>
+        <div class="deck-controls">
+          <button class="record-play-button" id="recordPlayButton" type="button" aria-pressed="false">
+            <svg id="recordPlayIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></svg>
+            <span id="recordPlayText"> HAPPY BIRTHDAY</span>
+          </button>
+        </div>
+        <p class="deck-status" id="recordStatus" role="status" aria-live="polite">the record is waiting for you</p>
+        <div class="deck-bottomline"><span></span><span>made for your day</span></div>
+      </div>
+    </section>
+
+    <div class="tape-divider" aria-hidden="true"></div>
+
+    <section class="shell letter-section" id="birthday-mail" aria-labelledby="mail-heading">
+      <div class="kicker">something from the heart</div>
+      <h2 id="mail-heading">You've got mail.</h2>
+      <p class="section-intro">I wanted to put a few things into words. Tap the envelope when you’re ready — there’s a personal note waiting for you.</p>
+
+      <div class="mail-stage" id="mailStage">
+        <div class="mail-glow" aria-hidden="true"></div>
+        <article class="letter-card" id="birthdayLetter" aria-hidden="true">
+          <div class="letter-topline"><span>a birthday + holiday note for haruu</span><span class="letter-stamp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10a4.1 4.1 0 0 1 7.5-2.2A4.1 4.1 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+          <h3>Dear Haruu,</h3>
+          <p>I know this might sound a little cheesy, but I just want to say how thankful I am that I got to meet you. Looking back on these past few months, I'm really glad our paths crossed. Ever since I met you, I've found myself having more fun, enjoying the little things more, and becoming a bit more comfortable being myself and opening up to other people.</p>
+          <p>I'm also really thankful that you still take the time to listen to me, whether it's about some of my problems, random nonsense, or the most unnecessary conversations ever. Even when I feel like I'm probably getting tiring to talk to sometimes T _ T, you still entertain me, and I honestly appreciate that more than you probably realize.</p>
+          <p>It might seem like a simple thing to you, or maybe not even a big deal at all, but it really means a lot to me. Those random conversations, laughs, and moments we share are things I genuinely look forward to. Playing with everyone, especially you, has also been one of the things that helps me take my mind off stressful days. Even when the past few months haven't been the easiest, those little moments have made my days a lot better.</p>
+          <p>I guess I just wanted you to know that I'm really grateful for you and for all the memories we've made so far. Thank you for being someone I can talk to, laugh with, and spend time with. I hope you know that your presence has made a difference, even in ways you might not notice.</p>
+          <p>For your birthday, I hope you get all the happiness and good things you deserve. I hope the coming year treats you kindly, brings you more reasons to smile, and gives you plenty of moments worth remembering. Please take care of yourself, don't stress too much, and I hope you enjoy the holidays!</p>
+          <p>Once again, happy birthday, Haruka! Merry Christmas, and advance Happy New Year! I hope we get to make more memories, have more random conversations, and play more games together in the coming year.</p>
+          <p class="signoff">Thank you for being you. I'm really glad I met you. ♡</p>
+        </article>
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-back"></div><div class="envelope-front"></div><div class="envelope-flap"></div>
+          <div class="envelope-seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10a4.1 4.1 0 0 1 7.5-2.2A4.1 4.1 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <div class="envelope-label">sealed</div>
+        </div>
+        <button class="open-mail-button" id="envelopeButton" type="button" aria-label="	" aria-expanded="false" aria-controls="birthdayLetter"><span class="visually-hidden">Open your birthday letter</span></button>
+        <div class="mail-hint" id="mailHint" aria-live="polite">tap the envelope to open</div>
+        <div class="mail-controls" id="mailControls" hidden>
+          <button class="mail-button" id="mailClose" type="button" aria-controls="birthdayLetter">Close letter ✕</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="shell"><div class="footer-heart">:></div><p>to more games, random conversations, and good memories.</p><small>for haruu</small></footer>
+
+  <audio id="recordAudio" src="assets/happy-birthday-carlos-agassi.mp3" preload="none"></audio>
+  <audio id="letterAudio" src="assets/happy-birthday-music-box.mp3" preload="none"></audio>
+
+  <script>
+    (() => {
+      'use strict';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stage = document.getElementById('mailStage');
+      const envelopeButton = document.getElementById('envelopeButton');
+      const closeButton = document.getElementById('mailClose');
+      const mailControls = document.getElementById('mailControls');
+      const letter = document.getElementById('birthdayLetter');
+      const hint = document.getElementById('mailHint');
+
+      const recordPlayer = document.getElementById('recordPlayer');
+      const vinylButton = document.getElementById('vinylButton');
+      const recordPlayButton = document.getElementById('recordPlayButton');
+      const recordPlayText = document.getElementById('recordPlayText');
+      const recordPlayIcon = document.getElementById('recordPlayIcon');
+      const recordStatus = document.getElementById('recordStatus');
+      const recordAudio = document.getElementById('recordAudio');
+      const letterAudio = document.getElementById('letterAudio');
+
+      function stopAudio(audio) {
+        audio.pause();
+        try { audio.currentTime = 0; } catch (_) { /* metadata may not be loaded yet */ }
+      }
+
+      function setRecordPlaying(isPlaying) {
+        recordPlayer.classList.toggle('is-playing', isPlaying);
+        vinylButton.setAttribute('aria-pressed', String(isPlaying));
+        recordPlayButton.setAttribute('aria-pressed', String(isPlaying));
+        recordPlayText.textContent = isPlaying
+          ? 'STOP THE RECORD'
+          : 'PLAY CARLOS AGASSI · HAPPY BIRTHDAY';
+        recordPlayIcon.innerHTML = isPlaying
+          ? '<path d="M7 6h4v12H7zM14 6h4v12h-4z" fill="currentColor"/>'
+          : '<path d="m8 5 11 7-11 7V5Z" fill="currentColor"/>';
+        vinylButton.setAttribute('aria-label', isPlaying ? 'Stop Carlos Agassi birthday song' : 'Play Carlos Agassi Happy Birthday');
+      }
+
+      async function playRecordSong() {
+        if (!recordAudio.paused) {
+          stopAudio(recordAudio);
+          setRecordPlaying(false);
+          recordStatus.textContent = 'the record is paused — play it again anytime ♡';
+          return;
+        }
+
+        // Keep the two birthday tracks from playing over one another.
+        stopAudio(letterAudio);
+        if (stage.classList.contains('is-open')) {
+          hint.textContent = 'the record is playing for you now ♡';
+        }
+        try { recordAudio.currentTime = 0; } catch (_) { /* starts from the beginning when metadata loads */ }
+        try {
+          await recordAudio.play();
+          setRecordPlaying(true);
+          recordStatus.textContent = 'now playing: carlos agassi · happy birthday ♡';
+        } catch (error) {
+          setRecordPlaying(false);
+          recordStatus.textContent = 'could not play the track — tap the record to try again';
+        }
+      }
+
+      function playLetterLullaby() {
+        // Opening the letter takes priority over anything playing on the turntable.
+        stopAudio(recordAudio);
+        setRecordPlaying(false);
+        try { letterAudio.currentTime = 0; } catch (_) { /* starts from the beginning when metadata loads */ }
+        hint.textContent = 'a little note, just for you · music box playing ♡';
+        const playRequest = letterAudio.play();
+        if (playRequest && typeof playRequest.catch === 'function') {
+          playRequest.catch(() => {
+            hint.textContent = 'a little note, just for you ♡';
+          });
+        }
+      }
+
+      function setLetterOpen(isOpen) {
+        stage.classList.toggle('is-open', isOpen);
+        envelopeButton.setAttribute('aria-expanded', String(isOpen));
+        envelopeButton.setAttribute('aria-label', isOpen ? 'Birthday letter open' : 'Open your birthday letter');
+        letter.setAttribute('aria-hidden', String(!isOpen));
+        mailControls.hidden = !isOpen;
+        hint.textContent = isOpen ? 'a little note, just for you · music box playing ♡' : 'tap the envelope to open';
+
+        if (isOpen) {
+          playLetterLullaby();
+          window.setTimeout(() => {
+            letter.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          }, reduceMotion ? 0 : 220);
+        } else {
+          stopAudio(letterAudio);
+        }
+      }
+
+      envelopeButton.addEventListener('click', () => {
+        if (!stage.classList.contains('is-open')) setLetterOpen(true);
+      });
+      closeButton.addEventListener('click', () => setLetterOpen(false));
+      vinylButton.addEventListener('click', playRecordSong);
+      recordPlayButton.addEventListener('click', playRecordSong);
+
+      recordAudio.addEventListener('play', () => {
+        setRecordPlaying(true);
+        recordStatus.textContent = 'now playing: carlos agassi · happy birthday ♡';
+      });
+      recordAudio.addEventListener('pause', () => setRecordPlaying(false));
+      recordAudio.addEventListener('ended', () => {
+        setRecordPlaying(false);
+        recordStatus.textContent = 'side A complete · hope you enjoyed your song ♡';
+      });
+      recordAudio.addEventListener('error', () => {
+        setRecordPlaying(false);
+        recordStatus.textContent = 'the birthday track could not be loaded';
+      });
+      letterAudio.addEventListener('ended', () => {
+        if (stage.classList.contains('is-open')) hint.textContent = 'a little note, just for you ♡';
+      });
+      letterAudio.addEventListener('error', () => {
+        if (stage.classList.contains('is-open')) hint.textContent = 'a little note, just for you ♡';
+      });
+
+      // Reveal sections as they enter the viewport. Falls back to visible content on older browsers.
+      const revealItems = document.querySelectorAll('.reveal');
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      }
+
+      // Subtle pointer tilt on larger screens; disabled for touch and reduced-motion users.
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (canHover && !reduceMotion) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('pointermove', event => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            const max = card.classList.contains('poster-card') ? 3 : 2.2;
+            card.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-3px)`;
+          }, { passive: true });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
